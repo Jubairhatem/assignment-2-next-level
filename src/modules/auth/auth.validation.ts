@@ -35,11 +35,6 @@ export function validateSignupBody(body: unknown): SignupInput {
 
   if (!isNonEmptyString(data.password)) {
     errors.push({ field: 'password', message: 'Password is required' });
-  } else if (data.password.length < 6) {
-    errors.push({
-      field: 'password',
-      message: 'Password must be at least 6 characters',
-    });
   }
 
   let role: Role = 'attendee';
