@@ -478,6 +478,26 @@ The smoke suite covers all 10 endpoints plus auth, role, ownership, validation, 
 
 ---
 
+## Postman
+
+Import [`postman/EventHive.postman_collection.json`](postman/EventHive.postman_collection.json) into Postman, then use **Run collection** (Collection Runner) to execute the folders in order.
+
+- `baseUrl` is preset to the live Railway API.
+- Signup pre-request scripts generate unique emails on every run.
+- Login tests save `organizerToken` and `attendeeToken` automatically.
+- Create Event saves `eventId`; Create Booking saves `bookingId`.
+- Cancel the booking before deleting the event, otherwise delete correctly returns `400`.
+
+Run it from the CLI without opening the app:
+
+```bash
+postman collection run postman/EventHive.postman_collection.json
+```
+
+The collection contains 17 requests and 27 assertions covering the happy path plus `401` and `403` cases.
+
+---
+
 ## Scripts
 
 | Command | Description |
