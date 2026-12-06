@@ -2,7 +2,8 @@
 
 EventHive is a modular, production-ready backend for a community event and ticket booking platform. It supports role-based event organization, public event discovery, seat-count inventory, and transactional ticket booking/cancellation.
 
-> **Live API:** _add your deployed URL here_
+> **Live API:** https://eventhive-api-production.up.railway.app
+> **Database:** Neon Postgres (pooled connection)
 >
 > **Interview video:** _add your Google Drive / YouTube link here_
 
@@ -433,11 +434,40 @@ BASE_URL=https://your-api.example.com npm run test:smoke
 
 ## Deployment
 
-1. Provision PostgreSQL with Neon (`neon deploy`) or another provider host.
-2. Deploy the API to **Render**, **Railway**, or **Vercel**.
-3. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `PORT`, and `NODE_ENV=production`.
-4. Run `npm run db:migrate` once against the production database.
-5. Verify `GET /health` and run `npm run test:smoke` with `BASE_URL` pointed at the deployment.
+Deployed on **Railway** with a **Neon** Postgres database:
+
+| Environment | URL |
+| :--- | :--- |
+| Production API | https://eventhive-api-production.up.railway.app |
+| Health check | https://eventhive-api-production.up.railway.app/health |
+
+Railway builds with Railpack (`npm install` → `npm run build`) and starts with `npm start`. The service runs with these variables:
+
+| Variable | Value |
+| :--- | :--- |
+| `DATABASE_URL` | Neon pooled connection string |
+| `JWT_SECRET` | Production signing secret |
+| `JWT_EXPIRES_IN` | Token lifetime |
+| `PORT` | `8080` (Railway routes the domain to this port) |
+| `NODE_ENV` | `production` |
+
+To deploy a new revision or reproduce the setup:
+
+```bash
+railway login
+railway link                # select the eventhive-api project
+railway variable set ...    # only needed on a fresh service
+railway up --ci -m "release summary"
+```
+
+Run migrations once against the production database, then verify:
+
+```bash
+npm run db:migrate
+BASE_URL=https://eventhive-api-production.up.railway.app npm run test:smoke
+```
+
+The suite covers all 10 endpoints plus auth, role, ownership, validation, seat-integrity and conflict cases (34 checks).
 
 ---
 
