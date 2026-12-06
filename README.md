@@ -430,6 +430,13 @@ npm run test:smoke
 BASE_URL=https://your-api.example.com npm run test:smoke
 ```
 
+For strict specification verification (exact status codes, messages, response key sets,
+header formats, ordering and business-rule precedence):
+
+```bash
+BASE_URL=https://eventhive-api-production.up.railway.app npm run test:contract
+```
+
 ---
 
 ## Deployment
@@ -467,7 +474,7 @@ npm run db:migrate
 BASE_URL=https://eventhive-api-production.up.railway.app npm run test:smoke
 ```
 
-The suite covers all 10 endpoints plus auth, role, ownership, validation, seat-integrity and conflict cases (34 checks).
+The smoke suite covers all 10 endpoints plus auth, role, ownership, validation, seat-integrity and conflict cases (34 checks). The contract audit adds 328 assertions against the literal spec: endpoint paths, methods, status codes, exact messages, response key sets, both `Authorization` header forms, ordering, and error-envelope shapes.
 
 ---
 
@@ -481,5 +488,6 @@ The suite covers all 10 endpoints plus auth, role, ownership, validation, seat-i
 | `npm run typecheck` | Type-check without emitting |
 | `npm run db:migrate` | Apply `sql/schema.sql` |
 | `npm run test:smoke` | End-to-end test of all endpoints against a running API |
+| `npm run test:contract` | Strict spec contract audit (status, messages, key sets, headers) |
 
 # assignment-2-next-level
