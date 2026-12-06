@@ -481,3 +481,5 @@ The suite covers all 10 endpoints plus auth, role, ownership, validation, seat-i
 | `npm run typecheck` | Type-check without emitting |
 | `npm run db:migrate` | Apply `sql/schema.sql` |
 | `npm run test:smoke` | End-to-end test of all endpoints against a running API |
+
+# assignment-2-next-level
