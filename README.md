@@ -401,13 +401,43 @@ Business rules (in order): booking must exist (`404`), caller must own it (`403`
 
 ---
 
+## Neon Database Setup
+
+The project is linked to Neon through `neon.ts` (Neon infrastructure-as-code) and uses the standard `pg` driver because this API is a long-running Node/Express server.
+
+```bash
+neon login          # one-time browser sign-in
+neon deploy         # apply neon.ts and pull Neon env vars into .env
+npm run db:migrate  # create tables, indexes and triggers
+```
+
+`neon deploy` writes these variables into `.env`:
+
+| Variable | Use |
+| :--- | :--- |
+| `DATABASE_URL` | Pooled connection used by the running API |
+| `DATABASE_URL_UNPOOLED` | Direct connection used by migrations (`db:migrate` prefers it) |
+| `NEON_BRANCH`, `NEON_BRANCH_ID` | Linked branch metadata |
+
+SSL is enabled automatically for `*.neon.tech` hosts and any `sslmode=require` URL.
+
+Run the full end-to-end check against a running server:
+
+```bash
+npm run test:smoke
+# or against a deployment:
+BASE_URL=https://your-api.example.com npm run test:smoke
+```
+
+---
+
 ## Deployment
 
-1. Create a PostgreSQL database on **NeonDB**, **Supabase**, or **Aiven** and copy its connection string (include `?sslmode=require` where required).
+1. Provision PostgreSQL with Neon (`neon deploy`) or another provider host.
 2. Deploy the API to **Render**, **Railway**, or **Vercel**.
 3. Set `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `PORT`, and `NODE_ENV=production`.
 4. Run `npm run db:migrate` once against the production database.
-5. Verify `GET /health` and the API base URL.
+5. Verify `GET /health` and run `npm run test:smoke` with `BASE_URL` pointed at the deployment.
 
 ---
 
@@ -420,3 +450,4 @@ Business rules (in order): booking must exist (`404`), caller must own it (`403`
 | `npm start` | Run the compiled server |
 | `npm run typecheck` | Type-check without emitting |
 | `npm run db:migrate` | Apply `sql/schema.sql` |
+| `npm run test:smoke` | End-to-end test of all endpoints against a running API |
